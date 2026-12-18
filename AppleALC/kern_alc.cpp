@@ -17,6 +17,10 @@
 #include "kern_alc.hpp"
 #include "kern_resources.hpp"
 
+#ifdef HAVE_ANALOG_AUDIO
+#include "kern_alc257.hpp"
+#endif
+
 static AlcEnabler alcEnabler;
 
 // Only used in apple-driven callbacks
@@ -532,6 +536,13 @@ void AlcEnabler::processKext(KernelPatcher &patcher, size_t index, mach_vm_addre
 	}
 	
 	if ((progressState & ProcessingState::CallbacksWantRouting) && kextIndex == KextIdAppleHDA) {
+		for (size_t i = 0; i < codecs.size(); i++) {
+			if (codecs[i]->info && codecs[i]->vendor == 0x10EC && codecs[i]->codec == 0x0257) {
+				ALC257::processKext(patcher, index, address, size);
+				break;
+			}
+		}
+
 		// AppleHDADriver::performPowerStateChange
 		KernelPatcher::RouteRequest requestPowerChange(symPerformPowerChange, performPowerChange, orgPerformPowerChange);
 		patcher.routeMultiple(index, &requestPowerChange, 1, address, size);
