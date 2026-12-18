@@ -54,6 +54,14 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
+				<string>tairitsu - Realtek ALC257 for Lenovo ThinkBook 14 G5+ IRH</string>
+				<key>Id</key>
+				<integer>98</integer>
+				<key>Path</key>
+				<string>layout98.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
 				<string>Realtek ALC257 for Lenovo XiaoXin Pro 2019(81XB/81XD) by DalianSky</string>
 				<key>Id</key>
 				<integer>99</integer>
@@ -118,6 +126,14 @@
 				<integer>97</integer>
 				<key>Path</key>
 				<string>Platforms97.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>tairitsu - Realtek ALC257 for Lenovo ThinkBook 14 G5+ IRH</string>
+				<key>Id</key>
+				<integer>98</integer>
+				<key>Path</key>
+				<string>Platforms98.xml.zlib</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
